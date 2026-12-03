@@ -37,6 +37,20 @@ public class Visitor implements Comparable<Visitor> {
         this.ticketType = ticketType.trim();
     }
 
+    /**
+     * Creates a visitor with the default ticket type, for the common case
+     * where the caller does not care about the ticket.
+     *
+     * @param id   the visitor id, digits only
+     * @param name the visitor's name
+     * @param age  the visitor's age
+     * @throws IllegalArgumentException when any value is missing or not usable
+     */
+    public Visitor(String id, String name, int age) {
+        // Delegate so the validation rules are written only once
+        this(id, name, age, "Standard");
+    }
+
     public String getId() {
         return id;
     }
