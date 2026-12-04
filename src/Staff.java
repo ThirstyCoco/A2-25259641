@@ -8,16 +8,7 @@ public class Staff {
     private final int age;
     private final String position;
 
-    /*
-     * Creates a staff member. Every value is required and is checked here so
-     * that a Staff object can never exist in an invalid state.
-     *
-     * @param id       the staff id, digits only
-     * @param name     the staff member's name
-     * @param age      the staff member's age
-     * @param position the job this person does, for example "Ride Operator"
-     * @throws IllegalArgumentException when any value is missing or not usable
-     */
+    /* Creates a staff member and rejects any value that cannot be used. */
     public Staff(String id, String name, int age, String position) {
         if (id == null || !id.matches("\\d+")) {
             throw new IllegalArgumentException("Staff id must contain digits only.");
@@ -54,7 +45,7 @@ public class Staff {
         return position;
     }
 
-    /** Two staff members are the same person when they have the same id. */
+    /* Two staff members are the same person when they have the same id. */
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -67,13 +58,13 @@ public class Staff {
         return Objects.equals(id, other.id);
     }
 
-    /** Uses the same field as equals so the two methods stay consistent. */
+    /* Uses the same field as equals so the two methods stay consistent. */
     @Override
     public int hashCode() {
         return Objects.hash(id);
     }
 
-    /** Returns a readable description used whenever a staff member is printed. */
+    /* Returns a readable description used whenever a staff member is printed. */
     @Override
     public String toString() {
         return "Staff[" + id + ", " + name + ", age " + age + ", " + position + "]";
