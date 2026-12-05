@@ -1,3 +1,8 @@
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Queue;
+
 /*
    A park attraction that visitors queue for and that a staff member operates.
    The rules for running a cycle are left to the concrete subclasses.
@@ -7,6 +12,7 @@ public abstract class Attraction {
     private final int id;
     private final String name;
     private final int batchSize;
+    private final Queue<Visitor> line = new ArrayDeque<>();
     private Staff operator;
 
     /* Creates an attraction that serves at most batchSize visitors per cycle. */
@@ -62,6 +68,46 @@ public abstract class Attraction {
 
     /* The name of this kind of attraction, used when printing. */
     public abstract String getTypeName();
+
+    /* Adds a visitor to the back of the waiting line. */
+    public void addToQueue(Visitor visitor) {
+        if (visitor == null) {
+            throw new IllegalArgumentException("A visitor is required to join the line.");
+        }
+        line.offer(visitor);
+        System.out.println(visitor.getName() + " joined the line for " + name
+                + " (" + line.size() + " waiting).");
+    }
+
+    /* Removes and returns the visitor who has waited longest, or null. */
+    public Visitor removeNextVisitor() {
+        Visitor next = line.poll();
+        if (next == null) {
+            System.out.println("Nobody is waiting for " + name + ".");
+            return null;
+        }
+        System.out.println(next.getName() + " was removed from the line for " + name + ".");
+        return next;
+    }
+
+    /* Prints the waiting line in the order the visitors joined it. */
+    public void displayQueue() {
+        System.out.println("Waiting line for " + name + ":");
+        if (line.isEmpty()) {
+            System.out.println("  (empty)");
+            return;
+        }
+        int position = 1;
+        for (Visitor visitor : line) {
+            System.out.println("  " + position + ". " + visitor.getName());
+            position++;
+        }
+    }
+
+    /* Returns a copy of the line so callers cannot change it from outside. */
+    public List<Visitor> getLineSnapshot() {
+        return new ArrayList<>(line);
+    }
 
     /* Uses getTypeName() so every subclass prints its own type automatically. */
     @Override
