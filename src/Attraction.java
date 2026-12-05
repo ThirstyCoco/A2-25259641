@@ -16,6 +16,7 @@ public abstract class Attraction {
     private final Queue<Visitor> line = new ArrayDeque<>();
     private final List<Visitor> history = new ArrayList<>();
     private Staff operator;
+    private int cyclesRun;
 
     /* Creates an attraction that serves at most batchSize visitors per cycle. */
     protected Attraction(int id, String name, int batchSize) {
@@ -80,6 +81,29 @@ public abstract class Attraction {
     /* True when at least one visitor is waiting for this attraction. */
     protected boolean hasWaitingVisitors() {
         return !line.isEmpty();
+    }
+
+    public int getCyclesRun() {
+        return cyclesRun;
+    }
+
+    /*
+       Runs one cycle. The shared steps are written once here and the rule for
+       whether the cycle may run is supplied by each subclass through canRun().
+       It is final so no subclass can change the order of these steps.
+    */
+    public final void runCycle() {
+        if (!canRun()) {
+            System.out.println(name + " cannot run: " + getRefusalReason() + ".");
+            return;
+        }
+        int seats = Math.min(batchSize, line.size());
+        for (int i = 0; i < seats; i++) {
+            recordServed(line.poll());
+        }
+        cyclesRun++;
+        System.out.println(name + " completed cycle #" + cyclesRun
+                + " with " + seats + " visitor(s).");
     }
 
     /* Adds a visitor to the back of the waiting line. */
