@@ -63,5 +63,13 @@ public class AssignmentTwo {
         System.out.println();
         System.out.println("After removing the operator:");
         System.out.println(coaster);
+
+        // A show is an attraction too, but it is not inspected and it can run
+        // with an empty audience. Those differences arrive in Part 5.
+        Show seaLionShow = new Show(3, "Sea Lion Show", 100);
+
+        System.out.println();
+        System.out.println("Second type of attraction:");
+        System.out.println(seaLionShow);
     }
 }
