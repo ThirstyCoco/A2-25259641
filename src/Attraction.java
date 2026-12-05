@@ -121,7 +121,7 @@ public abstract class Attraction {
         }
         history.add(visitor);
         System.out.println(visitor.getName() + " was recorded as served by " + name
-                + " (" + history.size() + " visits).");
+                + " (" + history.size() + " recorded so far).");
     }
 
     /* True when this visitor appears anywhere in the history. */

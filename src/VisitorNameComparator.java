@@ -1,5 +1,4 @@
 import java.util.Comparator;
-
 /*
    Orders visitors by name, and by age when two visitors share the same name.
    This is a second ordering that lives outside Visitor, so the natural order

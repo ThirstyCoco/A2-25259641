@@ -121,5 +121,38 @@ public class AssignmentTwo {
 
         System.out.println();
         ferrisWheel.displayQueue();
+
+        // ----- Part 4: the visit history -----
+
+        Staff historyOperator = new Staff("5", "Priya Shah", 31, "Ride Operator");
+        Ride dropTower = new Ride(5, "Drop Tower", 2);
+        dropTower.assignOperator(historyOperator);
+
+        Visitor wendy = new Visitor("301", "Wendy Zhou", 27);
+        Visitor aaron = new Visitor("302", "Aaron Bell", 41);
+        Visitor mia = new Visitor("303", "Mia Chen", 19);
+
+        System.out.println();
+        System.out.println("Recording visits:");
+        dropTower.recordServed(wendy);
+        dropTower.recordServed(aaron);
+        dropTower.recordServed(mia);
+        // The same visitor comes back, so this history allows a repeat
+        dropTower.recordServed(mia);
+
+        System.out.println();
+        System.out.println("Has Aaron been served? " + dropTower.hasServed(aaron));
+        System.out.println("Has a brand new visitor been served? "
+                + dropTower.hasServed(new Visitor("399", "Victor Lam", 33)));
+        System.out.println("Total visits recorded: " + dropTower.getServedCount());
+
+        System.out.println();
+        dropTower.displayHistory();
+
+        System.out.println();
+        dropTower.displayHistoryByAge();
+
+        System.out.println();
+        dropTower.displayHistoryByNameThenAge();
     }
 }
