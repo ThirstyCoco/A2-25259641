@@ -154,5 +154,49 @@ public class AssignmentTwo {
 
         System.out.println();
         dropTower.displayHistoryByNameThenAge();
+
+        // ----- Part 5: operating an attraction -----
+
+        Staff runOperator = new Staff("6", "Owen Blake", 33, "Ride Operator");
+        Ride swing = new Ride(6, "Swing Ride", 2);
+        Show dolphinShow = new Show(7, "Dolphin Show", 50);
+
+        swing.assignOperator(runOperator);
+        dolphinShow.assignOperator(runOperator);
+
+        Visitor nora = new Visitor("401", "Nora Kim", 24);
+        Visitor li = new Visitor("402", "Li Wei", 30);
+        Visitor omar = new Visitor("403", "Omar Diaz", 21);
+
+        swing.addToQueue(nora);
+        swing.addToQueue(li);
+
+        System.out.println();
+        System.out.println("Case 1: a ride with visitors waiting");
+        swing.runCycle();
+        System.out.println("Visitors still waiting: " + swing.getLineSnapshot().size());
+        System.out.println("Visits recorded: " + swing.getServedCount());
+
+        System.out.println();
+        System.out.println("Case 2: the same ride with an empty line");
+        swing.runCycle();
+
+        System.out.println();
+        System.out.println("Case 3: the ride closed for inspection");
+        // Someone is waiting, so the refusal can only be the inspection
+        swing.addToQueue(omar);
+        swing.startInspection();
+        swing.runCycle();
+        swing.finishInspection("passed");
+        swing.runCycle();
+
+        System.out.println();
+        System.out.println("Case 4: a show with no audience");
+        dolphinShow.runCycle();
+        System.out.println("Show cycles run: " + dolphinShow.getCyclesRun());
+
+        System.out.println();
+        System.out.println("Ride cycles run: " + swing.getCyclesRun());
+        System.out.println("Ride visits recorded: " + swing.getServedCount());
     }
 }
