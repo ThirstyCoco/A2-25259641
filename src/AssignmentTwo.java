@@ -85,5 +85,41 @@ public class AssignmentTwo {
         System.out.println("Inspections by staff:");
         System.out.println(coasterOperator.performInspection(coaster));
         System.out.println(coasterOperator.performInspection(toilet));
+
+        // ----- Part 3: the waiting line -----
+
+        Staff queueOperator = new Staff("4", "Ravi Menon", 29, "Ride Operator");
+        Ride ferrisWheel = new Ride(4, "Ferris Wheel", 6);
+        ferrisWheel.assignOperator(queueOperator);
+
+        Visitor ivy = new Visitor("201", "Ivy Tan", 22);
+        Visitor jack = new Visitor("202", "Jack Ma", 35);
+        Visitor kim = new Visitor("203", "Kim Lee", 28);
+
+        System.out.println();
+        System.out.println("Visitors join the line:");
+        ferrisWheel.addToQueue(ivy);
+        ferrisWheel.addToQueue(jack);
+        ferrisWheel.addToQueue(kim);
+
+        System.out.println();
+        ferrisWheel.displayQueue();
+
+        System.out.println();
+        System.out.println("Serve the next visitor:");
+        ferrisWheel.removeNextVisitor();
+
+        System.out.println();
+        ferrisWheel.displayQueue();
+
+        System.out.println();
+        System.out.println("Serve the remaining visitors:");
+        ferrisWheel.removeNextVisitor();
+        ferrisWheel.removeNextVisitor();
+        // One extra call shows what happens when the line is already empty
+        ferrisWheel.removeNextVisitor();
+
+        System.out.println();
+        ferrisWheel.displayQueue();
     }
 }
