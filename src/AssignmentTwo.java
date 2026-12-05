@@ -71,5 +71,12 @@ public class AssignmentTwo {
         System.out.println();
         System.out.println("Second type of attraction:");
         System.out.println(seaLionShow);
+
+        // A toilet is inspectable but is not an attraction: no queue, no operator
+        Toilet toilet = new Toilet("T1", "Near the main entrance");
+
+        System.out.println();
+        System.out.println("Third kind of inspectable item:");
+        System.out.println(toilet);
     }
 }
