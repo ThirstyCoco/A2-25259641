@@ -13,6 +13,7 @@ public abstract class Attraction {
     private final String name;
     private final int batchSize;
     private final Queue<Visitor> line = new ArrayDeque<>();
+    private final List<Visitor> history = new ArrayList<>();
     private Staff operator;
 
     /* Creates an attraction that serves at most batchSize visitors per cycle. */
@@ -107,6 +108,48 @@ public abstract class Attraction {
     /* Returns a copy of the line so callers cannot change it from outside. */
     public List<Visitor> getLineSnapshot() {
         return new ArrayList<>(line);
+    }
+
+    /*
+       Records that a visitor has been served. A visitor may appear more than
+       once because the same person can come back to the same attraction.
+    */
+    public void recordServed(Visitor visitor) {
+        if (visitor == null) {
+            throw new IllegalArgumentException("A visitor is required to record a visit.");
+        }
+        history.add(visitor);
+        System.out.println(visitor.getName() + " was recorded as served by " + name
+                + " (" + history.size() + " visits).");
+    }
+
+    /* True when this visitor appears anywhere in the history. */
+    public boolean hasServed(Visitor visitor) {
+        return history.contains(visitor);
+    }
+
+    /* The number of visits recorded, counting repeat visitors each time. */
+    public int getServedCount() {
+        return history.size();
+    }
+
+    /* Prints the history in the order the visits happened. */
+    public void displayHistory() {
+        System.out.println("Visits recorded for " + name + ":");
+        if (history.isEmpty()) {
+            System.out.println("  (none)");
+            return;
+        }
+        int position = 1;
+        for (Visitor visitor : history) {
+            System.out.println("  " + position + ". " + visitor.getName());
+            position++;
+        }
+    }
+
+    /* Returns a copy of the history so callers cannot change it from outside. */
+    public List<Visitor> getHistorySnapshot() {
+        return new ArrayList<>(history);
     }
 
     /* Uses getTypeName() so every subclass prints its own type automatically. */
