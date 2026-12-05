@@ -14,4 +14,15 @@ public class Show extends Attraction {
     public String getTypeName() {
         return "Show";
     }
+
+    /* A show only needs an operator: it performs even with no audience. */
+    @Override
+    protected boolean canRun() {
+        return getOperator() != null;
+    }
+
+    @Override
+    protected String getRefusalReason() {
+        return "no operator assigned";
+    }
 }

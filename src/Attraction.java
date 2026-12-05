@@ -71,6 +71,17 @@ public abstract class Attraction {
     /* The name of this kind of attraction, used when printing. */
     public abstract String getTypeName();
 
+    /* True when this attraction is allowed to run a cycle right now. */
+    protected abstract boolean canRun();
+
+    /* The reason a cycle cannot run, shown in the refusal message. */
+    protected abstract String getRefusalReason();
+
+    /* True when at least one visitor is waiting for this attraction. */
+    protected boolean hasWaitingVisitors() {
+        return !line.isEmpty();
+    }
+
     /* Adds a visitor to the back of the waiting line. */
     public void addToQueue(Visitor visitor) {
         if (visitor == null) {

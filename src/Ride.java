@@ -17,6 +17,23 @@ public class Ride extends Attraction implements Inspectable {
         return "Ride";
     }
 
+    /* A ride needs an operator, at least one visitor and an open attraction. */
+    @Override
+    protected boolean canRun() {
+        return getOperator() != null && hasWaitingVisitors() && !underInspection;
+    }
+
+    @Override
+    protected String getRefusalReason() {
+        if (getOperator() == null) {
+            return "no operator assigned";
+        }
+        if (underInspection) {
+            return "closed for inspection";
+        }
+        return "no visitors waiting";
+    }
+
     @Override
     public void startInspection() {
         if (underInspection) {
