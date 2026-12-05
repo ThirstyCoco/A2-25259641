@@ -45,6 +45,21 @@ public class Staff {
         return position;
     }
 
+    /*
+       Inspects any item that can be inspected. The parameter type is the
+       interface, so this one method works for rides and for toilets alike.
+    */
+    public String performInspection(Inspectable item) {
+        if (item == null) {
+            throw new IllegalArgumentException("There is nothing to inspect.");
+        }
+        item.startInspection();
+        // The item is closed at this point, so its status shows the inspection
+        System.out.println("  status while closed: " + item.getInspectionStatus());
+        item.finishInspection("passed");
+        return name + " completed the inspection. Now: " + item.getInspectionStatus();
+    }
+
     /* Two staff members are the same person when they have the same id. */
     @Override
     public boolean equals(Object o) {

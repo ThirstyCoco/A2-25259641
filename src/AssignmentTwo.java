@@ -78,5 +78,12 @@ public class AssignmentTwo {
         System.out.println();
         System.out.println("Third kind of inspectable item:");
         System.out.println(toilet);
+
+        // The same Staff method inspects a ride and a toilet. A show cannot be
+        // passed in, because Show does not implement Inspectable.
+        System.out.println();
+        System.out.println("Inspections by staff:");
+        System.out.println(coasterOperator.performInspection(coaster));
+        System.out.println(coasterOperator.performInspection(toilet));
     }
 }
