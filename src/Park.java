@@ -1,7 +1,10 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /*
    The park owns every attraction, toilet and staff member. Attractions are
@@ -54,8 +57,52 @@ public class Park {
         return attractions.size();
     }
 
-    /* Returns a copy of the attractions so callers cannot change the map. */
+    /*
+       Returns the attractions ordered by id. A HashMap has no order of its
+       own, so the ids are sorted first to keep the output stable.
+    */
     public List<Attraction> getAttractions() {
-        return new ArrayList<>(attractions.values());
+        List<Integer> ids = new ArrayList<>(attractions.keySet());
+        Collections.sort(ids);
+        List<Attraction> ordered = new ArrayList<>();
+        for (Integer id : ids) {
+            ordered.add(attractions.get(id));
+        }
+        return ordered;
+    }
+
+    /* Visits recorded by one attraction, counting the same visitor each time. */
+    public int getSeatsServed(int attractionId) {
+        Attraction attraction = attractions.get(attractionId);
+        if (attraction == null) {
+            System.out.println("No attraction found with id " + attractionId + ".");
+            return 0;
+        }
+        return attraction.getServedCount();
+    }
+
+    /* Prints the number of seats each attraction has served. */
+    public void reportSeats() {
+        System.out.println("Seats served by each attraction:");
+        for (Attraction attraction : getAttractions()) {
+            System.out.println("  " + attraction.getName() + ": " + attraction.getServedCount());
+        }
+    }
+
+    /*
+       Counts the different people the park has served. Every history is added
+       to a Set, so a visitor who came back several times is counted once.
+    */
+    public int getDistinctVisitorCount() {
+        Set<Visitor> distinct = new HashSet<>();
+        for (Attraction attraction : getAttractions()) {
+            distinct.addAll(attraction.getHistorySnapshot());
+        }
+        return distinct.size();
+    }
+
+    /* Prints how many different visitors the park has served in total. */
+    public void reportDistinctVisitors() {
+        System.out.println("Distinct visitors served across the park: " + getDistinctVisitorCount());
     }
 }
