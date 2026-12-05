@@ -40,5 +40,28 @@ public class AssignmentTwo {
         for (Visitor visitor : visitors) {
             System.out.println(visitor);
         }
+
+        // ----- Part 2: attractions and their capabilities -----
+
+        // Created here as well so this section runs even if Part 1 is commented out
+        Staff coasterOperator = new Staff("3", "Nina Park", 34, "Ride Operator");
+
+        Ride coaster = new Ride(1, "Roller Coaster", 20);
+        Ride carousel = new Ride(2, "Carousel", 12);
+
+        System.out.println();
+        System.out.println("Attractions before an operator is assigned:");
+        System.out.println(coaster);
+        System.out.println(carousel);
+
+        coaster.assignOperator(coasterOperator);
+        System.out.println();
+        System.out.println("After assigning an operator:");
+        System.out.println(coaster);
+
+        coaster.removeOperator();
+        System.out.println();
+        System.out.println("After removing the operator:");
+        System.out.println(coaster);
     }
 }
