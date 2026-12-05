@@ -1,5 +1,6 @@
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Queue;
 
@@ -150,6 +151,33 @@ public abstract class Attraction {
     /* Returns a copy of the history so callers cannot change it from outside. */
     public List<Visitor> getHistorySnapshot() {
         return new ArrayList<>(history);
+    }
+
+    /* Prints the history youngest first, using the visitor's natural order. */
+    public void displayHistoryByAge() {
+        List<Visitor> sorted = new ArrayList<>(history);
+        Collections.sort(sorted);
+        System.out.println("Visits recorded for " + name + " sorted by age:");
+        printVisitorsWithAge(sorted);
+    }
+
+    /* Prints the history by name, then age, using a separate Comparator. */
+    public void displayHistoryByNameThenAge() {
+        List<Visitor> sorted = new ArrayList<>(history);
+        Collections.sort(sorted, new VisitorNameComparator());
+        System.out.println("Visits recorded for " + name + " sorted by name then age:");
+        printVisitorsWithAge(sorted);
+    }
+
+    /* Shared printing for the sorted views, showing age so the order is visible. */
+    private void printVisitorsWithAge(List<Visitor> visitors) {
+        if (visitors.isEmpty()) {
+            System.out.println("  (none)");
+            return;
+        }
+        for (Visitor visitor : visitors) {
+            System.out.println("  " + visitor.getName() + " (age " + visitor.getAge() + ")");
+        }
     }
 
     /* Uses getTypeName() so every subclass prints its own type automatically. */
