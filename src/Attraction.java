@@ -87,6 +87,23 @@ public abstract class Attraction {
         return cyclesRun;
     }
 
+    /* Restores the cycle count when a saved park is loaded. */
+    public void setCyclesRun(int cycles) {
+        this.cyclesRun = cycles;
+    }
+
+    /* Restores a saved waiting line, keeping its original order. */
+    public void restoreLine(List<Visitor> visitors) {
+        line.clear();
+        line.addAll(visitors);
+    }
+
+    /* Restores a saved visit history, keeping repeats and their order. */
+    public void restoreHistory(List<Visitor> visitors) {
+        history.clear();
+        history.addAll(visitors);
+    }
+
     /*
        Runs one cycle. The shared steps are written once here and the rule for
        whether the cycle may run is supplied by each subclass through canRun().
