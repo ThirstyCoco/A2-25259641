@@ -8,7 +8,10 @@ import java.util.Queue;
    A park attraction that visitors queue for and that a staff member operates.
    The rules for running a cycle are left to the concrete subclasses.
 */
-public abstract class Attraction {
+public abstract class Attraction implements Runnable {
+
+    /* Pause between cycles so concurrent attractions visibly interleave. */
+    private static final int CYCLE_DELAY_MS = 500;
 
     private final int id;
     private final String name;
@@ -17,6 +20,7 @@ public abstract class Attraction {
     private final List<Visitor> history = new ArrayList<>();
     private Staff operator;
     private int cyclesRun;
+    private int cyclesToRun = 1;
 
     /* Creates an attraction that serves at most batchSize visitors per cycle. */
     protected Attraction(int id, String name, int batchSize) {
@@ -121,6 +125,32 @@ public abstract class Attraction {
         cyclesRun++;
         System.out.println(name + " completed cycle #" + cyclesRun
                 + " with " + seats + " visitor(s).");
+    }
+
+    /* Sets how many cycles this attraction runs when started as a task. */
+    public void setCyclesToRun(int cycles) {
+        if (cycles < 1) {
+            throw new IllegalArgumentException("At least one cycle is required.");
+        }
+        this.cyclesToRun = cycles;
+    }
+
+    /*
+       Runs this attraction as a task. The delay between cycles gives other
+       threads a chance to run, so several attractions can be seen working at
+       the same time.
+    */
+    @Override
+    public void run() {
+        for (int i = 0; i < cyclesToRun; i++) {
+            runCycle();
+            try {
+                Thread.sleep(CYCLE_DELAY_MS);
+            } catch (InterruptedException e) {
+                System.out.println(name + " was interrupted and stopped early.");
+                return;
+            }
+        }
     }
 
     /* Adds a visitor to the back of the waiting line. */
