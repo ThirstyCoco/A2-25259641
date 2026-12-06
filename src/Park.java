@@ -105,4 +105,14 @@ public class Park {
     public void reportDistinctVisitors() {
         System.out.println("Distinct visitors served across the park: " + getDistinctVisitorCount());
     }
+
+    /* Returns a copy of the toilets so callers cannot change the list. */
+    public List<Toilet> getToilets() {
+        return new ArrayList<>(toilets);
+    }
+
+    /* Returns a copy of the staff so callers cannot change the list. */
+    public List<Staff> getStaff() {
+        return new ArrayList<>(staff);
+    }
 }
