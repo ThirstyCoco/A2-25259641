@@ -5,6 +5,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 /*
    The park owns every attraction, toilet and staff member. Attractions are
@@ -15,6 +18,7 @@ public class Park {
     private final Map<Integer, Attraction> attractions = new HashMap<>();
     private final List<Toilet> toilets = new ArrayList<>();
     private final List<Staff> staff = new ArrayList<>();
+    private final ServedCounter servedCounter = new ServedCounter();
 
     /* Adds an attraction, replacing any existing attraction with the same id. */
     public void registerAttraction(Attraction attraction) {
@@ -22,6 +26,7 @@ public class Park {
             throw new IllegalArgumentException("An attraction is required.");
         }
         attractions.put(attraction.getId(), attraction);
+        attraction.setCounter(servedCounter);
         System.out.println("Registered " + attraction.getTypeName() + ": " + attraction.getName() + ".");
     }
 
@@ -114,5 +119,35 @@ public class Park {
     /* Returns a copy of the staff so callers cannot change the list. */
     public List<Staff> getStaff() {
         return new ArrayList<>(staff);
+    }
+
+    /*
+       Runs every attraction at the same time. A fixed-size thread pool does
+       the scheduling, and the counter is updated from several threads.
+    */
+    public void openPark(int cyclesPerAttraction) {
+        List<Attraction> all = getAttractions();
+        if (all.isEmpty()) {
+            System.out.println("There are no attractions to open.");
+            return;
+        }
+        System.out.println("Opening the park with " + all.size() + " attraction(s).");
+
+        ExecutorService pool = Executors.newFixedThreadPool(all.size());
+        for (Attraction attraction : all) {
+            attraction.setCyclesToRun(cyclesPerAttraction);
+            pool.execute(attraction);
+        }
+        pool.shutdown();
+
+        try {
+            // Wait here until every attraction has finished its cycles
+            pool.awaitTermination(1, TimeUnit.MINUTES);
+        } catch (InterruptedException e) {
+            System.out.println("Stopped waiting for the attractions early.");
+        }
+
+        System.out.println("All attractions have finished.");
+        System.out.println("Total visitors served across the park: " + servedCounter.getTotal());
     }
 }

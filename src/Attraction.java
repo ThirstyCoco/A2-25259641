@@ -21,6 +21,7 @@ public abstract class Attraction implements Runnable {
     private Staff operator;
     private int cyclesRun;
     private int cyclesToRun = 1;
+    private ServedCounter counter;
 
     /* Creates an attraction that serves at most batchSize visitors per cycle. */
     protected Attraction(int id, String name, int batchSize) {
@@ -123,6 +124,9 @@ public abstract class Attraction implements Runnable {
             recordServed(line.poll());
         }
         cyclesRun++;
+        if (counter != null) {
+            counter.add(seats);
+        }
         System.out.println(name + " completed cycle #" + cyclesRun
                 + " with " + seats + " visitor(s).");
     }
@@ -133,6 +137,11 @@ public abstract class Attraction implements Runnable {
             throw new IllegalArgumentException("At least one cycle is required.");
         }
         this.cyclesToRun = cycles;
+    }
+
+    /* Gives this attraction the park-wide counter it should update. */
+    public void setCounter(ServedCounter counter) {
+        this.counter = counter;
     }
 
     /*
