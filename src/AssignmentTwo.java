@@ -294,6 +294,36 @@ public class AssignmentTwo {
         Park partial = ParkIO.load(damagedFile);
         System.out.println("Attractions recovered from the damaged file: "
                 + partial.getAttractionCount());
+
+        // ----- Part 8: running the park concurrently -----
+
+        Staff shiftOperator = new Staff("9", "Ivy Chan", 26, "Ride Operator");
+        Ride spaceDrop = new Ride(30, "Space Drop", 2);
+        Show lightShow = new Show(31, "Light Show", 10);
+        spaceDrop.assignOperator(shiftOperator);
+        lightShow.assignOperator(shiftOperator);
+
+        // Six visitors for the ride, which serves two per cycle
+        String[] rideNames = {"Ana Ruiz", "Ben Cole", "Cara Diaz", "Dev Patel",
+                "Eli Wong", "Fay Ong"};
+        for (int i = 0; i < rideNames.length; i++) {
+            spaceDrop.addToQueue(new Visitor(String.valueOf(801 + i), rideNames[i], 20 + i));
+        }
+
+        // Five visitors for the show, which admits up to ten per cycle
+        String[] showNames = {"Gus Hale", "Hana Ito", "Ivan Petrov", "Jo Kim", "Kai Brown"};
+        for (int i = 0; i < showNames.length; i++) {
+            lightShow.addToQueue(new Visitor(String.valueOf(811 + i), showNames[i], 25 + i));
+        }
+
+        Park runningPark = new Park();
+        runningPark.registerAttraction(spaceDrop);
+        runningPark.registerAttraction(lightShow);
+
+        System.out.println();
+        System.out.println("Starting both attractions at the same time:");
+        runningPark.openPark(3);
+        System.out.println("(The order of the lines above changes between runs.)");
     }
 
     /* Prints a text file line by line so the saved format can be inspected. */
