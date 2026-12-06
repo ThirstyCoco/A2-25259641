@@ -198,5 +198,48 @@ public class AssignmentTwo {
         System.out.println();
         System.out.println("Ride cycles run: " + swing.getCyclesRun());
         System.out.println("Ride visits recorded: " + swing.getServedCount());
+
+        // ----- Part 6: managing the park -----
+
+        Park park = new Park();
+        Staff manager = new Staff("7", "Grace Ortiz", 38, "Park Manager");
+        park.registerStaff(manager);
+
+        Ride bigCoaster = new Ride(10, "Roller Coaster", 20);
+        Ride miniCarousel = new Ride(11, "Carousel", 12);
+        Show oceanShow = new Show(12, "Ocean Show", 80);
+        Toilet secondToilet = new Toilet("T2", "Near the carousel");
+
+        park.registerAttraction(bigCoaster);
+        park.registerAttraction(miniCarousel);
+        park.registerAttraction(oceanShow);
+        park.registerToilet(secondToilet);
+
+        Visitor maya = new Visitor("501", "Maya Chen", 19);
+        Visitor nate = new Visitor("502", "Nate Bell", 27);
+        Visitor zara = new Visitor("503", "Zara Park", 34);
+
+        System.out.println();
+        System.out.println("Recording visits across the park:");
+        bigCoaster.recordServed(maya);
+        bigCoaster.recordServed(nate);
+        // Maya comes back to the same ride, so she is served twice here
+        bigCoaster.recordServed(maya);
+        miniCarousel.recordServed(maya);
+        oceanShow.recordServed(nate);
+        oceanShow.recordServed(zara);
+
+        System.out.println();
+        System.out.println("Looking up attraction 12:");
+        System.out.println("  Found: " + park.findAttraction(12));
+        System.out.println("Looking up attraction 99:");
+        park.findAttraction(99);
+
+        System.out.println();
+        park.reportSeats();
+
+        System.out.println();
+        park.reportDistinctVisitors();
+        System.out.println("Attractions registered: " + park.getAttractionCount());
     }
 }
