@@ -34,6 +34,7 @@ public class Visitor implements Comparable<Visitor> {
         this(id, name, age, "Standard");
     }
 
+    /* Read-only accessors for the details recorded about a visitor. */
     public String getId() {
         return id;
     }

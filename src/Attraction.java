@@ -39,6 +39,7 @@ public abstract class Attraction implements Runnable {
         this.batchSize = batchSize;
     }
 
+    /* Read-only accessors for the details every attraction shares. */
     public int getId() {
         return id;
     }
@@ -88,6 +89,7 @@ public abstract class Attraction implements Runnable {
         return !line.isEmpty();
     }
 
+    /* How many cycles this attraction has completed so far. */
     public int getCyclesRun() {
         return cyclesRun;
     }

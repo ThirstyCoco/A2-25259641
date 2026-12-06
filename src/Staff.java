@@ -29,6 +29,7 @@ public class Staff {
         this.position = position.trim();
     }
 
+    /* Read-only accessors for the details recorded about a staff member. */
     public String getId() {
         return id;
     }

@@ -22,6 +22,7 @@ public class Toilet implements Inspectable {
         this.location = location.trim();
     }
 
+    /* Read-only accessors for the toilet's identity and location. */
     public String getId() {
         return id;
     }
