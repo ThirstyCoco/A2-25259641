@@ -148,10 +148,6 @@ public class ParkIO {
                     visitorsById, problems, "history", attraction.getId()));
         }
 
-        if (!problems.isEmpty()) {
-            throw new ParkLoadException(problems);
-        }
-
         Park park = new Park();
         for (Staff member : staff) {
             park.registerStaff(member);
@@ -162,6 +158,16 @@ public class ParkIO {
         for (Attraction attraction : attractions) {
             park.registerAttraction(attraction);
         }
+
+        // Problems are reported, but whatever could still be read is kept
+        if (!problems.isEmpty()) {
+            System.out.println(problems.size() + " problem(s) found while loading:");
+            for (String problem : problems) {
+                System.out.println("  - " + problem);
+            }
+        }
+        System.out.println("Restored " + park.getAttractionCount() + " attraction(s) and "
+                + toilets.size() + " toilet(s).");
         return park;
     }
 
