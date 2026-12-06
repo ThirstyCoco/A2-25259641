@@ -1,10 +1,16 @@
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 public class AssignmentTwo {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws ParkLoadException {
         System.out.println("=== PROG2004 Assessment 2 ===");
 
         // ----- Part 1: the park's people -----
@@ -241,5 +247,80 @@ public class AssignmentTwo {
         System.out.println();
         park.reportDistinctVisitors();
         System.out.println("Attractions registered: " + park.getAttractionCount());
+
+        // ----- Part 7: backup and restore -----
+
+        Staff backupOperator = new Staff("8", "Liam Fox", 29, "Ride Operator");
+        Ride twister = new Ride(20, "Twister", 10);
+        twister.assignOperator(backupOperator);
+
+        Visitor yuki = new Visitor("701", "Yuki Sato", 26);
+        Visitor adam = new Visitor("702", "Adam Reed", 31);
+
+        twister.addToQueue(adam);
+        twister.recordServed(yuki);
+        twister.setCyclesRun(1);
+
+        Park original = new Park();
+        original.registerStaff(backupOperator);
+        original.registerAttraction(twister);
+
+        File backupFile = new File("park.txt");
+        System.out.println();
+        ParkIO.save(original, backupFile);
+
+        System.out.println();
+        System.out.println("Contents of " + backupFile.getName() + ":");
+        printFile(backupFile);
+
+        System.out.println();
+        System.out.println("Restoring into a new park:");
+        Park restored = ParkIO.load(backupFile);
+        Attraction restoredTwister = restored.findAttraction(20);
+
+        System.out.println();
+        System.out.println("Attractions restored: " + restored.getAttractionCount());
+        System.out.println("Operator restored: "
+                + (restoredTwister.getOperator() == null ? "none" : restoredTwister.getOperator().getName()));
+        System.out.println("Waiting after restore: " + restoredTwister.getLineSnapshot().size());
+        System.out.println("History after restore: " + restoredTwister.getServedCount());
+        System.out.println("Cycles after restore: " + restoredTwister.getCyclesRun());
+
+        // A damaged line should be reported without losing the rest of the file
+        System.out.println();
+        System.out.println("Damaged file recovery:");
+        File damagedFile = new File("park-damaged.txt");
+        writeDamagedFile(damagedFile);
+        Park partial = ParkIO.load(damagedFile);
+        System.out.println("Attractions recovered from the damaged file: "
+                + partial.getAttractionCount());
+    }
+
+    /* Prints a text file line by line so the saved format can be inspected. */
+    private static void printFile(File file) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println("  " + line);
+            }
+        } catch (IOException e) {
+            System.out.println("Could not read " + file.getName() + ": " + e.getMessage());
+        }
+    }
+
+    /* Writes a small file with one broken visitor line and a dangling reference. */
+    private static void writeDamagedFile(File file) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+            writer.write("STAFF,8,Liam Fox,29,Ride Operator");
+            writer.newLine();
+            writer.write("ATTRACTION,20,Ride,Twister,10,8,0");
+            writer.newLine();
+            writer.write("VISITOR,701,Broken Line");
+            writer.newLine();
+            writer.write("HISTORY,20,701");
+            writer.newLine();
+        } catch (IOException e) {
+            System.out.println("Could not create " + file.getName() + ": " + e.getMessage());
+        }
     }
 }
